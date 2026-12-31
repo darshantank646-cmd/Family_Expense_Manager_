@@ -1,0 +1,616 @@
+{
+  "_note": "Reference seed for the Family Expense Manager. 'openingBalanceSample' applies only when Load sample data is used; otherwise openingBalance (0) is used.",
+  "settings": {
+    "familyName": "Our Family",
+    "yearStartMonth": 4,
+    "warnThreshold": 0.8,
+    "lowBalance": 500,
+    "highExpenseFactor": 3,
+    "setAsideFundAccount": "Ghanshyam Maharaj"
+  },
+  "shareOptions": [
+    {
+      "label": "1/10 (Dasmo Bhag)",
+      "percent": 10
+    },
+    {
+      "label": "1/20 (Vismo Bhag)",
+      "percent": 5
+    },
+    {
+      "label": "1/40",
+      "percent": 2.5
+    },
+    {
+      "label": "1/5",
+      "percent": 20
+    }
+  ],
+  "members": [
+    {
+      "id": "M1",
+      "name": "Member 1",
+      "relation": "",
+      "status": "Active"
+    },
+    {
+      "id": "M2",
+      "name": "Member 2",
+      "relation": "",
+      "status": "Active"
+    },
+    {
+      "id": "M3",
+      "name": "Member 3",
+      "relation": "",
+      "status": "Active"
+    },
+    {
+      "id": "M4",
+      "name": "Member 4",
+      "relation": "",
+      "status": "Active"
+    },
+    {
+      "id": "M5",
+      "name": "Member 5",
+      "relation": "",
+      "status": "Active"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "AC-01",
+      "name": "Cash",
+      "type": "Cash",
+      "owner": "Family",
+      "openingBalanceSample": 3000,
+      "openingBalance": 0,
+      "status": "Active"
+    },
+    {
+      "id": "AC-02",
+      "name": "Bank Account",
+      "type": "Bank",
+      "owner": "Family",
+      "openingBalanceSample": 50000,
+      "openingBalance": 0,
+      "status": "Active"
+    },
+    {
+      "id": "AC-03",
+      "name": "Savings Account",
+      "type": "Savings",
+      "owner": "Family",
+      "openingBalanceSample": 100000,
+      "openingBalance": 0,
+      "status": "Active"
+    },
+    {
+      "id": "AC-04",
+      "name": "UPI Wallet",
+      "type": "Wallet",
+      "owner": "Family",
+      "openingBalanceSample": 1000,
+      "openingBalance": 0,
+      "status": "Active"
+    },
+    {
+      "id": "AC-05",
+      "name": "Credit Card",
+      "type": "Credit Card",
+      "owner": "Family",
+      "openingBalanceSample": 0,
+      "openingBalance": 0,
+      "status": "Active"
+    },
+    {
+      "id": "AC-06",
+      "name": "Ghanshyam Maharaj",
+      "type": "Fund",
+      "owner": "Family",
+      "openingBalanceSample": 0,
+      "openingBalance": 0,
+      "status": "Active"
+    }
+  ],
+  "categories": [
+    {
+      "id": "C001",
+      "type": "Expense",
+      "name": "Food & Dining",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C002",
+      "type": "Expense",
+      "name": "Grocery",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C003",
+      "type": "Expense",
+      "name": "Milk & Vegetables",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C004",
+      "type": "Expense",
+      "name": "Household",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C005",
+      "type": "Expense",
+      "name": "Rent & EMI",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C006",
+      "type": "Expense",
+      "name": "Light Bill (Electricity)",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C007",
+      "type": "Expense",
+      "name": "Water Bill",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C008",
+      "type": "Expense",
+      "name": "Gas Cylinder",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C009",
+      "type": "Expense",
+      "name": "Mobile & Internet",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C010",
+      "type": "Expense",
+      "name": "Vera Bill (Property Tax)",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C011",
+      "type": "Expense",
+      "name": "Society Maintenance",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C012",
+      "type": "Expense",
+      "name": "Home Repairs",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C013",
+      "type": "Expense",
+      "name": "Household Help",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C014",
+      "type": "Expense",
+      "name": "Transportation",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C015",
+      "type": "Expense",
+      "name": "Fuel",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C016",
+      "type": "Expense",
+      "name": "Vehicle Service & Repair",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C017",
+      "type": "Expense",
+      "name": "Vehicle Insurance",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C018",
+      "type": "Expense",
+      "name": "Hospital",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C019",
+      "type": "Expense",
+      "name": "Medicine",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C020",
+      "type": "Expense",
+      "name": "Doctor & Tests",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C021",
+      "type": "Expense",
+      "name": "School Fees",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C022",
+      "type": "Expense",
+      "name": "Tuition",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C023",
+      "type": "Expense",
+      "name": "Clothing",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C024",
+      "type": "Expense",
+      "name": "Shopping",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C025",
+      "type": "Expense",
+      "name": "Entertainment",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C026",
+      "type": "Expense",
+      "name": "Social Life",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C027",
+      "type": "Expense",
+      "name": "Vyavhar (Weddings & Functions)",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C028",
+      "type": "Expense",
+      "name": "Gifts",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C029",
+      "type": "Expense",
+      "name": "Puja & Donations",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C030",
+      "type": "Expense",
+      "name": "Festivals",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C031",
+      "type": "Expense",
+      "name": "Travel",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C032",
+      "type": "Expense",
+      "name": "Kids",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C033",
+      "type": "Expense",
+      "name": "Beauty & Personal Care",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C034",
+      "type": "Expense",
+      "name": "Insurance",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C035",
+      "type": "Expense",
+      "name": "Other Expense",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C036",
+      "type": "Income",
+      "name": "Salary",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C037",
+      "type": "Income",
+      "name": "Business Income",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C038",
+      "type": "Income",
+      "name": "Rent Received",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C039",
+      "type": "Income",
+      "name": "Interest & Dividends",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C040",
+      "type": "Income",
+      "name": "Bonus",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C041",
+      "type": "Income",
+      "name": "Gifts Received",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C042",
+      "type": "Income",
+      "name": "Refund",
+      "status": "Active",
+      "icon": ""
+    },
+    {
+      "id": "C043",
+      "type": "Income",
+      "name": "Other Income",
+      "status": "Active",
+      "icon": ""
+    }
+  ],
+  "sampleEntries": [
+    {
+      "id": "E-00001",
+      "date": "2026-11-01",
+      "type": "Income",
+      "category": "Salary",
+      "description": "Monthly salary",
+      "amount": 45000,
+      "paidOrEarnedBy": "Member 1",
+      "spentFor": "Whole Family",
+      "account": "Bank Account",
+      "toAccount": "",
+      "notes": "",
+      "setAside": "1/10 (Dasmo Bhag)"
+    },
+    {
+      "id": "E-00002",
+      "date": "2026-11-01",
+      "type": "Income",
+      "category": "Salary",
+      "description": "Monthly salary",
+      "amount": 18000,
+      "paidOrEarnedBy": "Member 2",
+      "spentFor": "Whole Family",
+      "account": "Bank Account",
+      "toAccount": "",
+      "notes": "",
+      "setAside": "1/20 (Vismo Bhag)"
+    },
+    {
+      "id": "E-00003",
+      "date": "2026-11-01",
+      "type": "Expense",
+      "category": "Grocery",
+      "description": "Monthly grocery",
+      "amount": 3200,
+      "paidOrEarnedBy": "Member 2",
+      "spentFor": "Whole Family",
+      "account": "Cash",
+      "toAccount": "",
+      "notes": "",
+      "setAside": ""
+    },
+    {
+      "id": "E-00004",
+      "date": "2026-11-01",
+      "type": "Expense",
+      "category": "Clothing",
+      "description": "Shirt",
+      "amount": 500,
+      "paidOrEarnedBy": "Member 1",
+      "spentFor": "Member 3",
+      "account": "UPI Wallet",
+      "toAccount": "",
+      "notes": "Diwali shopping",
+      "setAside": ""
+    },
+    {
+      "id": "E-00005",
+      "date": "2026-11-02",
+      "type": "Expense",
+      "category": "School Fees",
+      "description": "School fees",
+      "amount": 2500,
+      "paidOrEarnedBy": "Member 1",
+      "spentFor": "Member 4",
+      "account": "Bank Account",
+      "toAccount": "",
+      "notes": "",
+      "setAside": ""
+    },
+    {
+      "id": "E-00006",
+      "date": "2026-11-02",
+      "type": "Expense",
+      "category": "Food & Dining",
+      "description": "Dinner out",
+      "amount": 850,
+      "paidOrEarnedBy": "Member 1",
+      "spentFor": "Whole Family",
+      "account": "Credit Card",
+      "toAccount": "",
+      "notes": "",
+      "setAside": ""
+    },
+    {
+      "id": "E-00007",
+      "date": "2026-11-02",
+      "type": "Expense",
+      "category": "Medicine",
+      "description": "Medicines",
+      "amount": 600,
+      "paidOrEarnedBy": "Member 2",
+      "spentFor": "Member 5",
+      "account": "Cash",
+      "toAccount": "",
+      "notes": "",
+      "setAside": ""
+    },
+    {
+      "id": "E-00008",
+      "date": "2026-11-02",
+      "type": "Expense",
+      "category": "Light Bill (Electricity)",
+      "description": "Electricity bill",
+      "amount": 1800,
+      "paidOrEarnedBy": "Member 1",
+      "spentFor": "Whole Family",
+      "account": "Bank Account",
+      "toAccount": "",
+      "notes": "",
+      "setAside": ""
+    },
+    {
+      "id": "E-00009",
+      "date": "2026-11-02",
+      "type": "Expense",
+      "category": "Fuel",
+      "description": "Petrol",
+      "amount": 1000,
+      "paidOrEarnedBy": "Member 1",
+      "spentFor": "Whole Family",
+      "account": "Cash",
+      "toAccount": "",
+      "notes": "",
+      "setAside": ""
+    },
+    {
+      "id": "E-00010",
+      "date": "2026-11-02",
+      "type": "Transfer",
+      "category": "Transfer",
+      "description": "Bank to cash",
+      "amount": 5000,
+      "paidOrEarnedBy": "Member 1",
+      "spentFor": "",
+      "account": "Bank Account",
+      "toAccount": "Cash",
+      "notes": "",
+      "setAside": ""
+    },
+    {
+      "id": "E-00011",
+      "date": "2026-11-02",
+      "type": "Transfer",
+      "category": "Transfer",
+      "description": "Credit card bill",
+      "amount": 850,
+      "paidOrEarnedBy": "Member 1",
+      "spentFor": "",
+      "account": "Bank Account",
+      "toAccount": "Credit Card",
+      "notes": "",
+      "setAside": ""
+    },
+    {
+      "id": "E-00012",
+      "date": "2026-11-02",
+      "type": "Expense",
+      "category": "Puja & Donations",
+      "description": "Temple donation",
+      "amount": 1000,
+      "paidOrEarnedBy": "Member 1",
+      "spentFor": "Whole Family",
+      "account": "Ghanshyam Maharaj",
+      "toAccount": "",
+      "notes": "Paid from the fund",
+      "setAside": ""
+    }
+  ],
+  "sampleBudgets": [
+    {
+      "year": 2026,
+      "month": "November",
+      "category": "Grocery",
+      "amount": 5000
+    },
+    {
+      "year": 2026,
+      "month": "November",
+      "category": "Clothing",
+      "amount": 1500
+    },
+    {
+      "year": 2026,
+      "month": "November",
+      "category": "Food & Dining",
+      "amount": 2000
+    },
+    {
+      "year": 2026,
+      "month": "November",
+      "category": "Fuel",
+      "amount": 2000
+    }
+  ]
+}

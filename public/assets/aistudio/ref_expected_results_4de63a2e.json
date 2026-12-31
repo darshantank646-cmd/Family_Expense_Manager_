@@ -1,0 +1,74 @@
+{
+  "income": 63000,
+  "expenses": 11450,
+  "balance": 51550,
+  "savingsPercent": 81.8,
+  "accountBalances": {
+    "Cash": 3200,
+    "Bank Account": 97450,
+    "Savings Account": 100000,
+    "UPI Wallet": 500,
+    "Credit Card": 0,
+    "Ghanshyam Maharaj": 4400
+  },
+  "allAccountsTotal": 205550,
+  "fund": {
+    "setAside": 5400,
+    "spent": 1000,
+    "balance": 4400
+  },
+  "stillToGive": {
+    "Member 1": 3500,
+    "Member 2": 900
+  },
+  "topCategory": {
+    "category": "Grocery",
+    "amount": 3200
+  },
+  "largestExpense": 3200,
+  "wholeFamilySpending": 7850,
+  "budgetRemaining": 4950,
+  "budgets": [
+    {
+      "category": "Grocery",
+      "budget": 5000,
+      "actual": 3200,
+      "status": "Under Budget"
+    },
+    {
+      "category": "Clothing",
+      "budget": 1500,
+      "actual": 500,
+      "status": "Under Budget"
+    },
+    {
+      "category": "Food & Dining",
+      "budget": 2000,
+      "actual": 850,
+      "status": "Under Budget"
+    },
+    {
+      "category": "Fuel",
+      "budget": 2000,
+      "actual": 1000,
+      "status": "Under Budget"
+    }
+  ],
+  "validation": [
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK"
+  ],
+  "duplicates": 0,
+  "highExpenses": [],
+  "alerts": []
+}

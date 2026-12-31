@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Family Expense Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#F5F7FA;--cd:#fff;--ink:#1E293B;--mu:#64748B;--ln:#E2E8F0;--pr:#0D9488;--dk:#134E4A;--in:#16A34A;--ex:#E11D48;--wn:#F59E0B;--ip:#FFF9DB;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B1F1E;--cd:#12302E;--ink:#E6FFFA;--mu:#94A3B8;--ln:#1F4A47;--ip:#1A3C3A}}
+:root[data-theme=dark]{--bg:#0B1F1E;--cd:#12302E;--ink:#E6FFFA;--mu:#94A3B8;--ln:#1F4A47;--ip:#1A3C3A}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 Arial,Helvetica,sans-serif;padding-bottom:76px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--dk);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--dk);color:#fff;padding:12px 16px;z-index:9}
+h1{margin:0;font-size:18px}main{max-width:760px;margin:0 auto;padding:12px}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:12px}
+.c h3{margin:0 0 8px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.4px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.k{background:var(--cd);border:1px solid var(--ln);border-top:3px solid var(--pr);border-radius:10px;padding:10px}
+.k small{color:var(--mu);font-size:11px;font-weight:700}.k div{font-size:18px;font-weight:700;margin-top:2px}
+.m{color:var(--mu);font-size:12px}.gr{color:var(--in)}.rd{color:var(--ex)}.tl{color:var(--pr)}
+.br{display:grid;grid-template-columns:110px 1fr 84px;gap:6px;align-items:center;margin:5px 0;font-size:12px}.br i{display:block;height:10px;border-radius:5px}.br b{text-align:right}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--ln)}.row span{display:block}
+select,input,button,textarea{font:inherit;color:var(--ink);background:var(--ip);border:1px solid var(--ln);border-radius:8px;padding:9px;width:100%}
+label{display:block;margin:8px 0 3px;font-weight:700;font-size:12px;color:var(--mu)}
+button{background:var(--pr);color:#fff;border:0;font-weight:700;cursor:pointer}button.s{background:var(--ln);color:var(--ink)}button.d{background:var(--ex)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg button{background:var(--ln);color:var(--ink)}.seg .on{background:var(--pr);color:#fff}
+.st{padding:9px;border-radius:8px;margin:10px 0;font-weight:700;background:var(--ln)}.ok{background:#DCFCE7;color:#166534}.no{background:#FFE4E6;color:#9F1239}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);background:var(--cd);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav button{background:none;color:var(--mu);padding:8px 2px;font-size:10px;border-radius:0}nav .on{color:var(--pr)}nav span{display:block;font-size:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.dc{min-height:52px;border:1px solid var(--ln);border-radius:6px;padding:2px;font-size:10px}.dc b{display:block;font-size:12px}.dc u{display:block;text-decoration:none}.dc .g1{color:var(--in)}.dc .r1{color:var(--ex)}
+.sel{background:#99F6E4;color:#134E4A}.td{outline:2px solid var(--wn)}
+.t{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--dk);color:#fff;padding:10px 16px;border-radius:20px;z-index:20}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:6px 4px;border-bottom:1px solid var(--ln);text-align:right}td:first-child,th:first-child{text-align:left}
+</style></head><body><header><h1 id="ti"></h1></header><main id="app"></main>
+<nav id="nv"></nav>
+<script>
+const EXP="Food & Dining,Grocery,Milk & Vegetables,Household,Rent & EMI,Light Bill (Electricity),Water Bill,Gas Cylinder,Mobile & Internet,Vera Bill (Property Tax),Society Maintenance,Home Repairs,Household Help,Transportation,Fuel,Vehicle Service & Repair,Vehicle Insurance,Hospital,Medicine,Doctor & Tests,School Fees,Tuition,Clothing,Shopping,Entertainment,Social Life,Vyavhar (Weddings & Functions),Gifts,Puja & Donations,Festivals,Travel,Kids,Beauty & Personal Care,Insurance,Other Expense".split(","),
+INC="Salary,Business Income,Rent Received,Interest & Dividends,Bonus,Gifts Received,Refund,Other Income".split(","),
+MN="January,February,March,April,May,June,July,August,September,October,November,December".split(","),
+$=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0"),r2=n=>Math.round((n+Number.EPSILON)*100)/100,
+inr=n=>(n<0?"-":"")+"₹"+Math.abs(n).toLocaleString("en-IN",{maximumFractionDigits:2}),fd=i=>i?i.split("-").reverse().join("-"):"",
+kk=n=>n>=1000?(n/1000).toFixed(n%1000?1:0)+"k":""+n,esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+let S,tab="dash",F={fy:"",mo:"All",me:"All"},ED=null,CY,CM,CD=null,Q="",DC=0,TODAY=new Date().toISOString().slice(0,10);
+const def=()=>({set:{sm:4,fund:"Ghanshyam Maharaj",fam:"Our Family"},shares:[["1/10 (Dasmo Bhag)",10],["1/20 (Vismo Bhag)",5],["1/40",2.5],["1/5",20]],
+mem:[1,2,3,4,5].map(i=>"Member "+i),acc:[["Cash","Cash"],["Bank Account","Bank"],["Savings Account","Savings"],["UPI Wallet","Wallet"],["Credit Card","Credit Card"],["Ghanshyam Maharaj","Fund"]].map(a=>({n:a[0],t:a[1],o:0})),ent:[]});
+function sample(){const s=def();[3000,50000,100000,1000,0,0].forEach((v,i)=>s.acc[i].o=v);
+const R=[["2026-11-01","Income","Salary","Monthly salary",45000,"Member 1","Whole Family","Bank Account","","1/10 (Dasmo Bhag)"],["2026-11-01","Income","Salary","Monthly salary",18000,"Member 2","Whole Family","Bank Account","","1/20 (Vismo Bhag)"],
+["2026-11-01","Expense","Grocery","Monthly grocery",3200,"Member 2","Whole Family","Cash","",""],["2026-11-01","Expense","Clothing","Shirt",500,"Member 1","Member 3","UPI Wallet","",""],
+["2026-11-02","Expense","School Fees","School fees",2500,"Member 1","Member 4","Bank Account","",""],["2026-11-02","Expense","Food & Dining","Dinner out",850,"Member 1","Whole Family","Credit Card","",""],
+["2026-11-02","Expense","Medicine","Medicines",600,"Member 2","Member 5","Cash","",""],["2026-11-02","Expense","Light Bill (Electricity)","Electricity bill",1800,"Member 1","Whole Family","Bank Account","",""],
+["2026-11-02","Expense","Fuel","Petrol",1000,"Member 1","Whole Family","Cash","",""],["2026-11-02","Transfer","Transfer","Bank to cash",5000,"Member 1","","Bank Account","Cash",""],
+["2026-11-02","Transfer","Transfer","Credit card bill",850,"Member 1","","Bank Account","Credit Card",""],["2026-11-02","Expense","Puja & Donations","Temple donation",1000,"Member 1","Whole Family","Ghanshyam Maharaj","",""]];
+s.ent=R.map((r,i)=>({id:"E-"+String(i+1).padStart(5,"0"),d:r[0],t:r[1],c:r[2],x:r[3],a:r[4],by:r[5],fo:r[6],ac:r[7],to:r[8],sa:r[9]||"",n:""}));return s}
+function load(){try{S=JSON.parse(localStorage.getItem("fem"))}catch(e){}if(!S||!S.ent)S=def()}
+function save(){try{localStorage.setItem("fem",JSON.stringify(S))}catch(e){}}
+const pct=s=>{s=(s||"")+"";s=s.trim();if(!s)return 0;const h=S.shares.find(x=>x[0]==s);if(h)return Math.min(100,h[1]);const n=parseFloat(s);return n>0?Math.min(100,n):0};
+const sa=e=>e.t=="Income"&&e.sa&&e.ac!=S.set.fund?r2(e.a*pct(e.sa)/100):0;
+const bal=a=>{let b=+a.o||0;for(const e of S.ent){const s=sa(e);if(e.t=="Income"&&e.ac==a.n)b+=e.a-s;if(e.t=="Expense"&&e.ac==a.n)b-=e.a;if(e.t=="Transfer"){if(e.to==a.n)b+=e.a;if(e.ac==a.n)b-=e.a}if(a.n==S.set.fund)b+=s}return r2(b)};
+const sm=()=>+S.set.sm,lab=y=>sm()==1?""+y:y+"-"+pad((y+1)%100),fyOf=i=>{const y=+i.slice(0,4);return +i.slice(5,7)<sm()?y-1:y};
+function rng(){if(F.fy=="All")return["0000-01-01","9999-12-31"];const y=+F.fy.slice(0,4);if(F.mo=="All")return[`${y}-${pad(sm())}-01`,new Date(Date.UTC(y,sm()+11,0)).toISOString().slice(0,10)];
+const m=MN.indexOf(F.mo)+1,yy=m<sm()?y+1:y;return[`${yy}-${pad(m)}-01`,new Date(Date.UTC(yy,m,0)).toISOString().slice(0,10)]}
+const inR=e=>{const r=rng();return e.d>=r[0]&&e.d<=r[1]};
+const tot=t=>S.ent.filter(e=>e.t==t&&inR(e)&&(F.me=="All"||(t=="Income"?e.by:e.fo)==F.me)).reduce((s,e)=>s+e.a,0);
+function val(e){if(!/^\d{4}-\d{2}-\d{2}$/.test(e.d||""))return"Pick a valid date";if(!e.t)return"Choose Income, Expense or Transfer";if(!(e.a>0))return"Amount must be greater than zero";if(!e.ac)return"Choose the account";
+if(e.sa&&e.t!="Income")return"Set-aside is for income only";if(e.t=="Transfer"){if(!e.to)return"Choose the To account";if(e.to==e.ac)return"From and To accounts must differ";return"OK"}
+if(!e.c)return"Choose a category";if(!e.by)return"Choose who paid or earned";if(e.t=="Expense"&&!e.fo)return"Choose who it was spent for";
+if(e.sa&&pct(e.sa)<=0)return"Share not recognised (pick one or type e.g. 7)";if(e.sa&&e.ac==S.set.fund)return"Income received in the fund account cannot be set aside";return"OK"}
+const newE=d=>({id:"",d:d||TODAY,t:"Expense",c:"",x:"",a:0,by:S.mem[0]||"",fo:"Whole Family",ac:S.acc[0]?S.acc[0].n:"",to:"",n:"",sa:""});
+const opts=(l,v,ph)=>`<option value="">${ph||"Select"}</option>`+l.map(o=>`<option ${o==v?"selected":""}>${esc(o)}</option>`).join("");
+const bars=(l,c)=>{const mx=l[0]?l[0][1]:1;return l.slice(0,8).map(x=>`<div class=br><span>${esc(x[0]||"-")}</span><i style="width:${Math.max(3,x[1]/mx*100)}%;background:${c}"></i><b>${inr(x[1])}</b></div>`).join("")||"<p class=m>No data for this selection</p>"};
+function rowV(e){const s=sa(e),cl=e.t=="Income"?"gr":e.t=="Expense"?"rd":"tl",sg=e.t=="Income"?"+":e.t=="Expense"?"-":"";
+return`<div class=row onclick="ed('${e.id}')"><div><b>${esc(e.x||e.c)}</b><span class=m>${esc(e.c)} · ${e.t=="Transfer"?esc(e.ac)+" → "+esc(e.to):esc(e.by)+(e.t=="Expense"?" → "+esc(e.fo):"")}${s?" · set aside "+inr(s):""}</span></div><b class=${cl}>${sg}${inr(e.a)}</b></div>`}
+function dashV(){const I=tot("Income"),X=tot("Expense"),ex=S.ent.filter(e=>e.t=="Expense"&&inR(e)&&(F.me=="All"||e.fo==F.me)),g=k=>{const m={};ex.forEach(e=>m[e[k]]=(m[e[k]]||0)+e.a);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const cat=g("c"),mem=g("fo"),fa=S.acc.find(a=>a.n==S.set.fund),fy=[...new Set(S.ent.map(e=>fyOf(e.d)).concat([fyOf(TODAY)]))].sort().map(lab);
+const K=(a,b,c)=>`<div class=k><small>${a}</small><div class="${c||""}">${b}</div></div>`;
+return`<div class=c><div class=g><div><label>Year</label><select onchange="F.fy=this.value;render()">${opts(["All"].concat(fy),F.fy,"")}</select></div><div><label>Month</label><select onchange="F.mo=this.value;render()">${opts(["All"].concat(MN),F.mo,"")}</select></div></div>
+<label>Member (spent for / earned by)</label><select onchange="F.me=this.value;render()">${opts(["All","Whole Family"].concat(S.mem),F.me,"")}</select></div>
+<div class=g>${K("TOTAL INCOME",inr(I),"gr")}${K("TOTAL EXPENSES",inr(X),"rd")}${K("BALANCE",inr(I-X),I-X<0?"rd":"")}${K("SAVINGS %",I?((I-X)/I*100).toFixed(1)+"%":"0%")}
+${K("ALL ACCOUNTS NOW",inr(S.acc.reduce((s,a)=>s+bal(a),0)))}${K(esc(S.set.fund.toUpperCase()),fa?inr(bal(fa)):"-","tl")}</div>
+<div class=c style="margin-top:12px"><h3>Where the money goes</h3>${bars(cat,"var(--ex)")}</div><div class=c><h3>Spent for (by member)</h3>${bars(mem,"var(--pr)")}</div>
+<div class=c><h3>Accounts (live)</h3>${S.acc.map(a=>{const b=bal(a);return`<div class=row><span>${esc(a.n)} <span class=m>${esc(a.t)}${b<0?(a.t=="Credit Card"?" · card payable":" · negative"):""}</span></span><b class="${b<0?"rd":""}">${inr(b)}</b></div>`}).join("")}</div>
+<div class=c><h3>Recent entries</h3>${S.ent.slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id)).slice(0,6).map(rowV).join("")||"<p class=m>No entries yet. Tap Add, or load sample data in More.</p>"}</div>`}
+function addV(){const e=ED,cs=e.t=="Income"?INC:EXP,sl=(k,o,p)=>`<select onchange="up('${k}',this.value,1)">${opts(o,e[k],p)}</select>`,m=val(e),s=sa(e);
+return`<div class=c><div class=seg>${["Income","Expense","Transfer"].map(t=>`<button class="${e.t==t?"on":""}" onclick="up('t','${t}',1)">${t}</button>`).join("")}</div>
+<label>Date</label><input type=date value="${e.d}" onchange="up('d',this.value,1)"><label>Amount (₹)</label><input type=number inputmode=decimal value="${e.a||""}" oninput="up('a',this.value)">
+${e.t=="Transfer"?"":`<label>Category</label>${sl("c",cs)}<label>${e.t=="Income"?"Earned by":"Paid by"}</label>${sl("by",S.mem)}`}
+${e.t=="Expense"?`<label>Spent for</label>${sl("fo",["Whole Family"].concat(S.mem))}`:""}
+<label>${e.t=="Transfer"?"From account":"Account"}</label>${sl("ac",S.acc.map(a=>a.n))}${e.t=="Transfer"?`<label>To account</label>${sl("to",S.acc.map(a=>a.n))}`:""}
+${e.t=="Income"?`<label>Set aside a share (optional, pick or type a %)</label><input list=sl value="${esc(e.sa)}" oninput="up('sa',this.value)"><datalist id=sl>${S.shares.map(x=>`<option value="${esc(x[0])}">`).join("")}</datalist>`:""}
+<label>Description</label><input value="${esc(e.x)}" oninput="up('x',this.value)"><label>Notes</label><input value="${esc(e.n)}" oninput="up('n',this.value)">
+<div class="st ${m=="OK"?"ok":"no"}" id=st>${m=="OK"?"✔ Ready to save"+(s?" · "+inr(s)+" moves to "+esc(S.set.fund):""):"✖ "+m}</div>
+<button onclick="sv()">${e.id?"Update entry":"Save entry"}</button>${e.id?`<button class="d" style="margin-top:8px" onclick="dl()">${DC?"Tap again to delete":"Delete entry"}</button>`:""}<button class=s style="margin-top:8px" onclick="ED=null;go('ent')">Cancel</button></div>`}
+function up(k,v,re){ED[k]=k=="a"?parseFloat(v)||0:v;if(k=="t"){ED.c="";if(v!="Income")ED.sa=""}if(re)render();else{const m=val(ED),s=sa(ED),el=$("st");el.className="st "+(m=="OK"?"ok":"no");el.textContent=m=="OK"?"✔ Ready to save"+(s?" · "+inr(s)+" moves to "+S.set.fund:""):"✖ "+m}}
+function sv(){const m=val(ED);if(m!="OK")return toast(m);ED.a=r2(ED.a);if(ED.t=="Transfer"){ED.c="Transfer";ED.fo="";}
+if(ED.id){const i=S.ent.findIndex(x=>x.id==ED.id);S.ent[i]=ED}else{const n=S.ent.reduce((s,e)=>Math.max(s,+e.id.slice(2)||0),0)+1;ED.id="E-"+String(n).padStart(5,"0");S.ent.push(ED)}
+save();ED=null;toast("Saved");go("ent")}
+function dl(){if(!DC){DC=1;return render()}S.ent=S.ent.filter(x=>x.id!=ED.id);save();ED=null;DC=0;toast("Deleted");go("ent")}
+function ed(id){ED=Object.assign({},S.ent.find(e=>e.id==id));DC=0;go("add")}
+function entV(){const q=Q.toLowerCase(),l=S.ent.filter(e=>!q||[e.x,e.c,e.id,e.n,e.by,e.fo,e.a].join(" ").toLowerCase().includes(q)).sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id));let h="",last="";
+l.forEach(e=>{if(e.d!=last){last=e.d;const d=S.ent.filter(x=>x.d==e.d),i=d.filter(x=>x.t=="Income").reduce((s,x)=>s+x.a,0),x=d.filter(x=>x.t=="Expense").reduce((s,x)=>s+x.a,0);
+h+=`<div class=m style="margin-top:10px"><b>${fd(e.d)}</b> · <span class=gr>+${inr(i)}</span> <span class=rd>-${inr(x)}</span></div>`}h+=rowV(e)});
+return`<input placeholder="Search description, category, member, amount" value="${esc(Q)}" oninput="Q=this.value;render(1)" id=q><div class=c style="margin-top:10px">${h||"<p class=m>No entries found.</p>"}</div>`}
+function calV(){const off=new Date(Date.UTC(CY,CM,1)).getUTCDay(),dim=new Date(Date.UTC(CY,CM+1,0)).getUTCDate(),day={};
+S.ent.forEach(e=>{const o=day[e.d]||(day[e.d]={i:0,x:0});if(e.t=="Income")o.i+=e.a;if(e.t=="Expense")o.x+=e.a});
+let c="";for(let i=0;i<off;i++)c+="<div></div>";
+for(let d=1;d<=dim;d++){const iso=`${CY}-${pad(CM+1)}-${pad(d)}`,o=day[iso];c+=`<div class="dc ${iso==CD?"sel":""} ${iso==TODAY?"td":""}" onclick="CD='${iso}';render()"><b>${d}</b>${o&&o.i?`<u class=g1>+${kk(o.i)}</u>`:""}${o&&o.x?`<u class=r1>-${kk(o.x)}</u>`:""}</div>`}
+const l=CD?S.ent.filter(e=>e.d==CD):[];
+return`<div class=c><div class=g><button class=s onclick="cm(-1)">◀ Prev</button><button class=s onclick="cm(1)">Next ▶</button></div><h3 style="text-align:center;margin:10px 0">${MN[CM]} ${CY}</h3>
+<div class=cal>${["S","M","T","W","T","F","S"].map(x=>`<b class=m>${x}</b>`).join("")}${c}</div></div>
+<div class=c><h3>${CD?"Entries on "+fd(CD):"Tap a day"}</h3>${l.map(rowV).join("")||(CD?"<p class=m>Nothing recorded on this day.</p>":"")}${CD?`<button style="margin-top:10px" onclick="ED=newE(CD);go('add')">➕ Add entry for this day</button>`:""}</div>`}
+function cm(d){CM+=d;if(CM<0){CM=11;CY--}if(CM>11){CM=0;CY++}CD=null;render()}
+function shV(){const f=S.set.fund,fa=S.acc.find(a=>a.n==f),[r0,r1]=rng(),rows=S.mem.map(m=>{const mi=S.ent.filter(e=>e.by==m),inc=mi.filter(e=>e.t=="Income"&&e.d>=r0&&e.d<=r1).reduce((s,e)=>s+e.a,0),
+sp=mi.filter(e=>e.t=="Income"&&e.d>=r0&&e.d<=r1).reduce((s,e)=>s+sa(e),0),sa_=mi.reduce((s,e)=>s+sa(e),0),sp_=mi.filter(e=>e.t=="Expense"&&e.ac==f).reduce((s,e)=>s+e.a,0);return{m,inc,sp,sa_,sp_,tg:r2(sa_-sp_)}});
+return`<div class=g><div class=k><small>FUND ACCOUNT</small><div>${esc(f)}</div></div><div class=k><small>FUND BALANCE NOW</small><div class=tl>${fa?inr(bal(fa)):"-"}</div></div></div>
+<div class=c style="margin-top:12px"><h3>Per member (${F.fy=="All"?"all time":"year "+F.fy+(F.mo!="All"?" · "+F.mo:"")})</h3><table><tr><th>Member</th><th>Income</th><th>Set aside</th><th>Still to give</th></tr>
+${rows.map(r=>`<tr><td>${esc(r.m)}</td><td>${inr(r.inc)}</td><td>${inr(r.sp)}</td><td><b class=tl>${inr(r.tg)}</b></td></tr>`).join("")}</table>
+<p class=m>Still to give = all-time set aside minus all-time spending from the fund account. Change the year on the Home tab to change the period.</p></div>
+<div class=c><h3>How it works</h3><p class=m>On an income entry pick a share (1/10, 1/20…) or type a %. That part moves from the receiving account into ${esc(f)}; the full amount still counts as income. Spend from the fund by recording an expense with Account = ${esc(f)}.</p></div>`}
+function moreV(){return`<div class=c><h3>Accounts (opening balance)</h3>${S.acc.map((a,i)=>`<div class=row><span>${esc(a.n)} <span class=m>${esc(a.t)}</span></span><input type=number style="width:110px" value="${a.o}" onchange="S.acc[${i}].o=+this.value||0;save();toast('Saved')"></div>`).join("")}
+<label>Add account</label><input id=an placeholder="Account name"><select id=at style="margin-top:6px">${opts(["Cash","Bank","Savings","Wallet","Credit Card","Fund","Other"],"Bank","")}</select><button style="margin-top:6px" onclick="aa()">Add account</button></div>
+<div class=c><h3>Family members</h3>${S.mem.map((m,i)=>`<input style="margin-bottom:6px" value="${esc(m)}" onchange="rn(${i},this.value)">`).join("")}${S.mem.length<10?`<button class=s onclick="S.mem.push('Member '+(S.mem.length+1));save();render()">Add member</button>`:""}</div>
+<div class=c><h3>Settings</h3><label>Year starts in month</label><select onchange="S.set.sm=+this.value;save();F.fy=lab(fyOf(TODAY));render()">${MN.map((m,i)=>`<option value=${i+1} ${S.set.sm==i+1?"selected":""}>${m}</option>`).join("")}</select>
+<label>Set-aside fund account name</label><input value="${esc(S.set.fund)}" onchange="rf(this.value)"></div>
+<div class=c><h3>Data</h3><button class=s onclick="S=sample();save();F.fy="2026-27";CY=2026;CM=10;toast('Sample data loaded');go('dash')">Load sample data</button>
+<button class=s style="margin-top:8px" onclick="$('jx').value=JSON.stringify(S);toast('Backup shown below: copy it')">Show backup (copy)</button>
+<textarea id=jx rows=4 style="margin-top:8px" placeholder="Paste a backup here to import"></textarea><button style="margin-top:8px" onclick="im()">Import pasted backup</button>
+<button class=d style="margin-top:8px" onclick="if(window.CL2){S=def();save();go('dash')}else{window.CL2=1;toast('Tap again to erase all data')}">Clear all data</button></div>`}
+function aa(){const n=$("an").value.trim();if(!n||S.acc.some(a=>a.n==n))return toast("Enter a new account name");S.acc.push({n,t:$("at").value||"Bank",o:0});save();render()}
+function rn(i,v){v=v.trim();if(!v||S.mem.includes(v))return toast("Name must be new");const o=S.mem[i];S.mem[i]=v;S.ent.forEach(e=>{if(e.by==o)e.by=v;if(e.fo==o)e.fo=v});save();toast("Renamed")}
+function rf(v){v=v.trim();if(!v)return;const o=S.set.fund;S.acc.forEach(a=>{if(a.n==o)a.n=v});S.ent.forEach(e=>{if(e.ac==o)e.ac=v;if(e.to==o)e.to=v});S.set.fund=v;save();render()}
+function im(){try{const d=JSON.parse($("jx").value);if(!d.ent||!d.acc||!d.mem)throw 0;S=d;save();toast("Imported");go("dash")}catch(e){toast("That is not a valid backup")}}
+function toast(m){const t=document.createElement("div");t.className="t";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function go(t){tab=t;if(t=="add"&&!ED)ED=newE();window.scrollTo(0,0);render()}
+function render(keep){const T={dash:["Home",dashV],add:[ED&&ED.id?"Edit entry":"Add entry",()=>addV()],ent:["Entries",entV],cal:["Calendar",calV],sh:["Shares · "+S.set.fund,shV],more:["More",moreV]},v=T[tab];
+$("ti").textContent=tab=="dash"?S.set.fam+" · Family Expense Manager":v[0];if(tab=="add"&&!ED)ED=newE();$("app").innerHTML=v[1]();
+$("nv").innerHTML=[["dash","📊","Home"],["add","➕","Add"],["ent","🗂","Entries"],["cal","📅","Calendar"],["sh","🙏","Shares"],["more","⚙","More"]].map(n=>`<button class="${tab==n[0]?"on":""}" onclick="${n[0]=="add"?"ED=null;":""}go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join("");
+if(keep){const q=$("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}
+load();const ld=S.ent.map(e=>e.d).sort().pop()||TODAY;CY=+ld.slice(0,4);CM=+ld.slice(5,7)-1;F.fy=lab(fyOf(ld));render();
+</script></body></html>

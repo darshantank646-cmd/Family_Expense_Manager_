@@ -1,0 +1,13 @@
+id,date,type,category,description,amount,paidOrEarnedBy,spentFor,account,toAccount,notes,setAside
+E-00001,2026-11-01,Income,Salary,Monthly salary,45000,Member 1,Whole Family,Bank Account,,,1/10 (Dasmo Bhag)
+E-00002,2026-11-01,Income,Salary,Monthly salary,18000,Member 2,Whole Family,Bank Account,,,1/20 (Vismo Bhag)
+E-00003,2026-11-01,Expense,Grocery,Monthly grocery,3200,Member 2,Whole Family,Cash,,,
+E-00004,2026-11-01,Expense,Clothing,Shirt,500,Member 1,Member 3,UPI Wallet,,Diwali shopping,
+E-00005,2026-11-02,Expense,School Fees,School fees,2500,Member 1,Member 4,Bank Account,,,
+E-00006,2026-11-02,Expense,Food & Dining,Dinner out,850,Member 1,Whole Family,Credit Card,,,
+E-00007,2026-11-02,Expense,Medicine,Medicines,600,Member 2,Member 5,Cash,,,
+E-00008,2026-11-02,Expense,Light Bill (Electricity),Electricity bill,1800,Member 1,Whole Family,Bank Account,,,
+E-00009,2026-11-02,Expense,Fuel,Petrol,1000,Member 1,Whole Family,Cash,,,
+E-00010,2026-11-02,Transfer,Transfer,Bank to cash,5000,Member 1,,Bank Account,Cash,,
+E-00011,2026-11-02,Transfer,Transfer,Credit card bill,850,Member 1,,Bank Account,Credit Card,,
+E-00012,2026-11-02,Expense,Puja & Donations,Temple donation,1000,Member 1,Whole Family,Ghanshyam Maharaj,,Paid from the fund,
